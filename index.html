@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Legislation in Shampooing & Conditioning — Interactive Infographic</title>
+<style>
+  :root{
+    --fg:#0b0b0c; --bg:#ffffff; --muted:#4b4e53; --border:#dcdcdc;
+    --accent:#9fbcd4;
+    --p1:#E7F2FF; --p2:#F2E9FF; --p3:#FFF7D9; --p4:#EAF7F1; --p5:#FFECEE; --p6:#F1F5E8;
+    --radius:16px; --gap:16px;
+  }
+  html,body{height:100%;}
+  body{margin:0; font-family:"Perpetua", Georgia, serif; color:var(--fg); background:var(--bg); line-height:1.6;}
+  .bg{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(1000px 600px at 16% 14%, rgba(0,0,0,.05), transparent 55%),
+      radial-gradient(900px 600px at 84% 86%, rgba(0,0,0,.04), transparent 55%),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.03) 0 1px, transparent 1px 18px);
+    opacity:.6;}
+  .wrap{position:relative; z-index:1; width:min(1140px,100%); margin:0 auto;
+    padding:clamp(14px,2.5vw,28px); display:grid; gap:var(--gap);}
+  header{border:1px solid var(--border); border-radius:var(--radius); background:#fff; padding:20px; position:relative;}
+  h1,h2,h3{font-family:"Alta-Regular", Georgia, serif; font-weight:400; margin:0 0 6px 0;}
+  h1{font-size:clamp(24px,3.4vw,36px);} h2{font-size:clamp(18px,2.2vw,24px);} h3{font-size:18px;}
+  .muted{color:var(--muted); font-size:14px;}
+  .panel{border:1px solid var(--border); border-radius:var(--radius); background:#fff; padding:14px;}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:var(--gap);}
+  .card{border:1px solid var(--border); border-radius:var(--radius); background:var(--p1); padding:14px; position:relative; overflow:hidden; transition:transform .25s, box-shadow .25s;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 10px 20px rgba(0,0,0,.08);}
+  .card.p2{background:var(--p2);} .card.p3{background:var(--p3);} .card.p4{background:var(--p4);} .card.p5{background:var(--p5);} .card.p6{background:var(--p6);}
+  .tabs{display:flex; gap:8px; flex-wrap:wrap;}
+  .tab{flex:1 1 200px; display:flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid var(--border);
+       border-radius:12px; background:#fafafa; cursor:pointer; user-select:none; transition:transform .2s, box-shadow .2s;}
+  .tab:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(0,0,0,.08);}
+  .tab.active{background:#fff; outline:2px solid var(--accent);}
+  .views{position:relative;} .view{display:none; animation:fade .25s ease;} .view.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .flash{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;}
+  .flash .card{cursor:pointer;} .flash .back{display:none;} .flash .card.active .front{display:none;} .flash .card.active .back{display:block;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:12px;} @media(max-width:900px){.two{grid-template-columns:1fr;}}
+  .list{display:grid; gap:8px;}
+  .btn{font:inherit; background:#111; color:#fff; border:0; border-radius:12px; padding:8px 12px; cursor:pointer;}
+  .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:#fff; font-size:13px;}
+  .bucket{border:2px dashed var(--border); border-radius:12px; min-height:120px; padding:10px; background:#fafafa;}
+  .drag{display:inline-block; margin:6px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:#fff; cursor:grab; user-select:none;}
+  .dragging{opacity:.6;}
+  .matrix{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;} .cell{border:1px solid var(--border); border-radius:12px; padding:10px; text-align:center; background:#fafafa; cursor:pointer;}
+  .cell[data-state='stop']{background:#ffecee;} .cell[data-state='caution']{background:#fff3d9;} .cell[data-state='go']{background:#eaf7f1;}
+  .checklist{display:grid; gap:10px;} .check{display:flex; gap:10px; align-items:center; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:#fff;}
+  .progress{width:100%; height:10px; background:#f0f0f0; border-radius:999px; overflow:hidden; border:1px solid var(--border);} .bar{height:100%; width:0%; background:var(--accent); transition:width .35s;}
+  .row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <header>
+    <h1>Legislation in Shampooing & Conditioning Services</h1>
+    <p class="muted">For hair apprentices & professionals. Brand‑aligned: Alta‑Regular headings, Perpetua body, black text, muted pastel cards, subtle pattern. No images used.</p>
+  </header>
+
+  <section class="panel">
+    <div class="tabs">
+      <div class="tab active" data-target="#t-why">Why Legislation Matters</div>
+      <div class="tab" data-target="#t-coshh">COSHH</div>
+      <div class="tab" data-target="#t-hasawa">HASAWA</div>
+      <div class="tab" data-target="#t-riddor">RIDDOR</div>
+      <div class="tab" data-target="#t-firstaid">First Aid Regs</div>
+      <div class="tab" data-target="#t-ppe">PPE Regs</div>
+      <div class="tab" data-target="#t-other">Other Regs</div>
+      <div class="tab" data-target="#t-trainer">Scenario Trainer</div>
+      <div class="tab" data-target="#t-quiz">Quiz</div>
+    </div>
+
+    <div class="views">
+      <div class="view active" id="t-why">
+        <div class="cards flash">
+          <div class="card p1 frontback">
+            <div class="front"><strong>Protects People</strong><br><span class="muted">Flip me</span></div>
+            <div class="back"><strong>Protects People</strong><br>Reduces harm from chemicals, slips, and poor hygiene at the basin.</div>
+          </div>
+          <div class="card p4 frontback">
+            <div class="front"><strong>Standards</strong><br><span class="muted">Flip me</span></div>
+            <div class="back"><strong>Standards</strong><br>Sets clear expectations for safe shampoo & conditioning practice.</div>
+          </div>
+          <div class="card p2 frontback">
+            <div class="front"><strong>Accountability</strong><br><span class="muted">Flip me</span></div>
+            <div class="back"><strong>Accountability</strong><br>Defines what to report, record, and how to respond during incidents.</div>
+          </div>
+          <div class="card p3 frontback">
+            <div class="front"><strong>Trust</strong><br><span class="muted">Flip me</span></div>
+            <div class="back"><strong>Trust</strong><br>Consistent compliance builds client confidence and repeat business.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-coshh">
+        <div class="cards">
+          <div class="card p1">
+            <h3>COSHH — Safe products & chemicals</h3>
+            <ul>
+              <li>Check the Safety Data Sheet (SDS) for every new shampoo/conditioner/disinfectant.</li>
+              <li>Use decanting safely; never mix products; label bottles.</li>
+              <li>Ventilate area if fragrances/actives are strong; consider fragrance‑free options.</li>
+              <li>Wear appropriate gloves for prolonged exposure; avoid unnecessary contact.</li>
+            </ul>
+            <p class="pill">Applies directly to shampoos, conditioners, toners and cleaning solutions.</p>
+          </div>
+          <div class="card p3">
+            <h3>What would you do?</h3>
+            <details><summary>Client reports scalp tingling during shampoo</summary>
+              <p>Stop, rinse thoroughly with lukewarm water, check SDS first aid advice, record incident.</p>
+            </details>
+            <details><summary>Decanting bulk shampoo</summary>
+              <p>Label the new bottle, avoid splashes, wear suitable gloves, clean spills immediately.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-hasawa">
+        <div class="cards">
+          <div class="card p2">
+            <h3>HASAWA — Safe workplace</h3>
+            <ul>
+              <li>Keep wet floors dry & signed; clear pathways around basins.</li>
+              <li>Ensure basins/chairs are maintained; report defects promptly.</li>
+              <li>Adopt safe posture and breaks to avoid strain at basins.</li>
+              <li>Provide training and supervise apprentices appropriately.</li>
+            </ul>
+          </div>
+          <div class="card p6">
+            <h3>Responsibility split</h3>
+            <div class="two">
+              <div>
+                <h4>Employer</h4>
+                <ul>
+                  <li>Provide training and PPE</li>
+                  <li>Maintain equipment & environment</li>
+                  <li>Risk assessments (including basins)</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stylist/Apprentice</h4>
+                <ul>
+                  <li>Follow training & policies</li>
+                  <li>Use PPE correctly</li>
+                  <li>Report hazards/incidents</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-riddor">
+        <div class="cards">
+          <div class="card p4">
+            <h3>RIDDOR — When to report</h3>
+            <p>Some incidents must be reported to the enforcing authority. Decide which apply:</p>
+            <div class="two">
+              <div>
+                <h4>Situations (drag)</h4>
+                <div id="riddorPool"></div>
+              </div>
+              <div>
+                <div class="two">
+                  <div><h4>📨 Reportable</h4><div id="riddorYes" class="bucket"></div></div>
+                  <div><h4>📝 Record locally</h4><div id="riddorNo" class="bucket"></div></div>
+                </div>
+                <div style="margin-top:10px;"><button class="btn" id="checkRiddor">Check</button> <span id="riddorScore" class="muted"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card p1">
+            <h3>Guidance</h3>
+            <ul>
+              <li>Report serious harm (e.g., chemical burns, hospital treatment).</li>
+              <li>Near misses may be recorded internally to improve safety.</li>
+              <li>Follow your salon’s incident procedure and time limits.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-firstaid">
+        <div class="cards">
+          <div class="card p5">
+            <h3>First Aid — Immediate response</h3>
+            <ul>
+              <li>Know the first aider and where the kit is.</li>
+              <li>Chemical in eye: irrigate with clean water (10+ mins), remove contact lenses if easy.</li>
+              <li>Allergic reaction: stop service, rinse, seek medical help if severe; record incident.</li>
+              <li>Slip/fall: make safe, assist, assess, record and report as required.</li>
+            </ul>
+          </div>
+          <div class="card p6">
+            <h3>Decision matrix</h3>
+            <div class="matrix" id="matrix">
+              <div class="cell" data-state="go">Minor splash, resolved<br><strong>✅ Continue with care</strong></div>
+              <div class="cell" data-state="caution">Irritation persists<br><strong>⚠️ Pause & assess</strong></div>
+              <div class="cell" data-state="stop">Suspected injury/allergy<br><strong>❌ Stop & escalate</strong></div>
+            </div>
+            <p class="muted">Tap cells to cycle status.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-ppe">
+        <div class="cards">
+          <div class="card p2">
+            <h3>PPE — Choose the right protection</h3>
+            <div class="two">
+              <div class="list">
+                <label><input type="checkbox" class="ppe" value="Gloves"> Gloves (chemical‑resistant when needed)</label>
+                <label><input type="checkbox" class="ppe" value="Apron"> Apron</label>
+                <label><input type="checkbox" class="ppe" value="Eye protection"> Eye protection (if splash risk)</label>
+                <label><input type="checkbox" class="ppe" value="Mask"> Mask (for strong odours/ventilation tasks)</label>
+              </div>
+              <div>
+                <button class="btn" id="ppeBuild">Build Task Kit</button>
+                <p id="ppeOut" class="muted">Tick items and build the kit for shampoo/conditioning tasks.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card p3">
+            <h3>Good practice</h3>
+            <ul>
+              <li>Inspect PPE, replace when worn.</li>
+              <li>Store clean and dry, away from chemicals.</li>
+              <li>Glove choice should follow the product’s SDS.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-other">
+        <div class="cards">
+          <div class="card p6">
+            <h3>Other regs affecting shampooing</h3>
+            <ul>
+              <li><strong>Workplace (Health, Safety and Welfare) Regs 1992:</strong> hygiene, ventilation, temperature.</li>
+              <li><strong>Manual Handling Regs 1992:</strong> lifting bulk bottles safely; posture at basins.</li>
+              <li><strong>Equality Act 2010:</strong> respectful, inclusive service; reasonable adjustments.</li>
+              <li><strong>Provision and Use of Work Equipment (PUWER) 1998:</strong> basin chairs maintained and safe.</li>
+            </ul>
+          </div>
+          <div class="card p4">
+            <h3>Link to British Values</h3>
+            <ul>
+              <li><strong>Rule of Law:</strong> follow written procedures every time.</li>
+              <li><strong>Mutual Respect & Tolerance:</strong> adapt to client needs (quiet, fragrance‑free).</li>
+              <li><strong>Individual Liberty:</strong> offer safe choices and explanations.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-trainer">
+        <div class="cards">
+          <div class="card p1">
+            <h3>Match the scenario to the legislation</h3>
+            <div class="two">
+              <div>
+                <h4>Scenarios (drag)</h4>
+                <div id="scnPool"></div>
+              </div>
+              <div>
+                <div class="two">
+                  <div><h4>⚗️ COSHH</h4><div id="bCOSHH" class="bucket"></div></div>
+                  <div><h4>🏛 HASAWA</h4><div id="bHASAWA" class="bucket"></div></div>
+                </div>
+                <div class="two" style="margin-top:10px;">
+                  <div><h4>🧾 RIDDOR</h4><div id="bRIDDOR" class="bucket"></div></div>
+                  <div><h4>⛑ First Aid / PPE</h4><div id="bFIRST" class="bucket"></div></div>
+                </div>
+                <div style="margin-top:10px;"><button class="btn" id="checkMatch">Check</button> <span id="matchScore" class="muted"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card p5">
+            <h3>Tips</h3>
+            <ul>
+              <li>Think: chemical → COSHH; environment/equipment → HASAWA/PUWER.</li>
+              <li>Injury requiring treatment → consider RIDDOR.</li>
+              <li>Immediate response → First Aid; prevention → PPE.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="t-quiz">
+        <div class="cards">
+          <div class="card p3">
+            <h3>Quick Quiz</h3>
+            <p><strong>Q1:</strong> Conditioner splashes the client’s eye. Your first action?</p>
+            <button class="btn q" data-q="1" data-a="correct">Irrigate eye with clean water and call the first aider</button>
+            <button class="btn q" data-q="1" data-a="wrong">Wait to see if it settles</button>
+            <button class="btn q" data-q="1" data-a="wrong">Apply another product</button>
+            <p id="q1" class="muted"></p>
+            <hr>
+            <p><strong>Q2:</strong> Strong product fumes at the basin mean…</p>
+            <button class="btn q" data-q="2" data-a="correct">Review SDS, improve ventilation — COSHH</button>
+            <button class="btn q" data-q="2" data-a="wrong">Carry on — it’s normal</button>
+            <button class="btn q" data-q="2" data-a="wrong">Use a mask without checking SDS</button>
+            <p id="q2" class="muted"></p>
+            <hr>
+            <p><strong>Q3:</strong> Client slips on a wet floor by the basin. Which law?</p>
+            <button class="btn q" data-q="3" data-a="correct">HASAWA — safe workplace duties</button>
+            <button class="btn q" data-q="3" data-a="wrong">RIDDOR only</button>
+            <button class="btn q" data-q="3" data-a="wrong">PPE only</button>
+            <p id="q3" class="muted"></p>
+          </div>
+          <div class="card p6">
+            <h3>Compliance Checklist</h3>
+            <div class="row"><span class="muted" id="progText">0% complete</span></div>
+            <div class="progress"><div class="bar" id="bar"></div></div>
+            <div class="checklist" id="checklist"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>Interactive infographic · Brand‑aligned muted design · Works on GitHub Pages & Genially</footer>
+</div>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      t.classList.add('active'); document.querySelector(t.dataset.target).classList.add('active');
+    });
+  });
+  // Flip cards
+  document.querySelectorAll('.frontback').forEach(card=>card.addEventListener('click',()=>card.classList.toggle('active')));
+
+  // RIDDOR drag/score
+  const R_YES=["Chemical burn to scalp requiring medical treatment","Client fainted and required hospital visit"];
+  const R_NO=["Minor splash resolved at basin","Near miss: slipped but didn’t fall"];
+  const R_ALL=[...R_YES.map(t=>({t,ok:true})), ...R_NO.map(t=>({t,ok:false}))].sort(()=>Math.random()-0.5);
+  const riddorPool=document.getElementById('riddorPool');
+  function makeDrag(text){ const el=document.createElement('span'); el.className='drag'; el.textContent=text; el.draggable=true;
+    el.addEventListener('dragstart',e=>{el.classList.add('dragging'); e.dataTransfer.setData('text/plain', text);});
+    el.addEventListener('dragend',()=>el.classList.remove('dragging')); return el; }
+  R_ALL.forEach(({t})=>riddorPool.appendChild(makeDrag(t)));
+  function setupDrop(id){ const b=document.getElementById(id); b.addEventListener('dragover',e=>e.preventDefault());
+    b.addEventListener('drop',e=>{e.preventDefault(); const t=e.dataTransfer.getData('text/plain'); const el=[...document.querySelectorAll('.drag')].find(x=>x.textContent===t); if(el) b.appendChild(el);}); }
+  setupDrop('riddorYes'); setupDrop('riddorNo');
+  document.getElementById('checkRiddor').addEventListener('click',()=>{
+    function scoreBucket(id, ok){ return [...document.getElementById(id).querySelectorAll('.drag')].filter(x=>R_ALL.find(y=>y.t===x.textContent).ok===ok).length; }
+    const correct = scoreBucket('riddorYes',true)+scoreBucket('riddorNo',false);
+    const total = [...document.querySelectorAll('.drag')].length;
+    document.getElementById('riddorScore').textContent = 'Score: '+correct+' / '+total+' correctly placed';
+  });
+
+  // Scenario trainer
+  const SCN=[
+    {t:"Decanting bulk shampoo without label", b:"bCOSHH"},
+    {t:"Wet floor near basin, no sign", b:"bHASAWA"},
+    {t:"Chemical splash causing burn", b:"bRIDDOR"},
+    {t:"No gloves while using strong cleaner", b:"bFIRST"},
+    {t:"Client reacts to fragrance, needs fresh air", b:"bCOSHH"},
+    {t:"Loose chair mechanism at basin", b:"bHASAWA"}
+  ].sort(()=>Math.random()-0.5);
+  const scnPool=document.getElementById('scnPool');
+  SCN.forEach(({t})=>scnPool.appendChild(makeDrag(t)));
+  ["bCOSHH","bHASAWA","bRIDDOR","bFIRST"].forEach(setupDrop);
+  document.getElementById('checkMatch').addEventListener('click',()=>{
+    function countCorrect(id){ return [...document.getElementById(id).querySelectorAll('.drag')].filter(x=>SCN.find(y=>y.t===x.textContent).b===id).length; }
+    const correct = countCorrect('bCOSHH')+countCorrect('bHASAWA')+countCorrect('bRIDDOR')+countCorrect('bFIRST');
+    const total = [...document.querySelectorAll('#scnPool .drag'), ...document.querySelectorAll('#bCOSHH .drag'), ...document.querySelectorAll('#bHASAWA .drag'), ...document.querySelectorAll('#bRIDDOR .drag'), ...document.querySelectorAll('#bFIRST .drag')].length;
+    document.getElementById('matchScore').textContent = 'Correct matches: '+correct+' / '+total;
+  });
+
+  // PPE builder
+  document.getElementById('ppeBuild').addEventListener('click',()=>{
+    const items=[...document.querySelectorAll('.ppe')].filter(x=>x.checked).map(x=>x.value);
+    document.getElementById('ppeOut').textContent = items.length? 'Task kit: '+items.join(' · ') : 'Select items to build a kit.';
+  });
+
+  // Matrix toggle
+  const states=['stop','caution','go'];
+  document.querySelectorAll('#matrix .cell').forEach(c=>{
+    c.addEventListener('click',()=>{
+      const i=states.indexOf(c.dataset.state); const n=(i+1)%states.length; c.dataset.state=states[n];
+      c.querySelector('strong').textContent = states[n]==='go'?'✅ Continue with care':(states[n]==='caution'?'⚠️ Pause & assess':'❌ Stop & escalate');
+    });
+  });
+
+  // Quiz
+  document.querySelectorAll('.q').forEach(btn=>btn.addEventListener('click',()=>{
+    const q=btn.dataset.q, a=btn.dataset.a; const out=document.getElementById('q'+q);
+    out.textContent = (a==='correct')? '✅ Correct' : '❌ Not quite — check the regulation and best practice.';
+  }));
+
+  // Checklist persistent
+  const ITEMS=[
+    'Read SDS for all shampoo/conditioning products (COSHH)',
+    'Wear appropriate PPE when indicated',
+    'Keep basin area dry, signed, and clear (HASAWA)',
+    'Know first aider & kit location; act fast on splashes',
+    'Record incidents; report if required (RIDDOR)',
+    'Maintain equipment and report defects (PUWER/Workplace Regs)',
+    'Use safe posture and handling for bulk products'
+  ];
+  const KEY='leg_shampoo_cond_check_v1'; const list=document.getElementById('checklist'); const bar=document.getElementById('bar'); const prog=document.getElementById('progText');
+  function renderChecklist(){
+    const saved=JSON.parse(localStorage.getItem(KEY)||'[]'); list.innerHTML='';
+    ITEMS.forEach((t,i)=>{ const row=document.createElement('div'); row.className='check';
+      const box=document.createElement('input'); box.type='checkbox'; box.id='c'+i; box.checked=!!saved[i];
+      box.addEventListener('change',saveChecklist); row.appendChild(box);
+      const lab=document.createElement('label'); lab.htmlFor='c'+i; lab.textContent=t; row.appendChild(lab); list.appendChild(row); });
+    updateChecklist();
+  }
+  function saveChecklist(){ const boxes=[...list.querySelectorAll('input[type="checkbox"]')].map(b=>b.checked); localStorage.setItem(KEY, JSON.stringify(boxes)); updateChecklist(); }
+  function updateChecklist(){ const boxes=[...list.querySelectorAll('input[type="checkbox"]')]; const checked=boxes.filter(b=>b.checked).length; const pct=Math.round((checked/boxes.length)*100); bar.style.width=pct+'%'; prog.textContent=pct+'% complete'; }
+  renderChecklist();
+</script>
+</body>
+</html>
